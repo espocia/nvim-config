@@ -111,6 +111,7 @@ return {
       })
 
       -- Enhanced LSP keymaps with special handling for OmniSharp
+      -- Only set up keymaps for specific language servers, don't override all LSP keymaps
       vim.api.nvim_create_autocmd("LspAttach", {
         group = vim.api.nvim_create_augroup("VueLspConfig", {}),
         callback = function(ev)
@@ -146,8 +147,9 @@ return {
               omnisharp.telescope_lsp_type_definition,
               { desc = "Go to type definition", buffer = ev.buf }
             )
-          else
-            -- Ensure standard LSP keymaps work for all other language servers
+          elseif client.name == "ts_ls" or client.name == "cssls" or client.name == "eslint" or client.name == "emmet_language_server" or client.name == "tailwindcss" or client.name == "gopls" then
+            -- Only set up keymaps for Vue-related and other specific language servers
+            -- Don't override keymaps for Godot LSP (gdscript) or other language servers
             vim.keymap.set(
               "n",
               "gd",
@@ -183,6 +185,7 @@ return {
               { desc = "Go to type definition", buffer = ev.buf }
             )
           end
+          -- For all other language servers (including gdscript), let the main LSP config handle keymaps
         end,
       })
     end,
