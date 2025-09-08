@@ -480,7 +480,14 @@ require('lazy').setup({
           ensure_installed = {
             "clangd",
             "clang-format",
-            "codelldb"
+            "codelldb",
+            "vue-language-server",
+            "typescript-language-server",
+            "eslint-lsp",
+            "emmet-ls",
+            "css-lsp",
+            "tailwindcss-language-server",
+            "prettier"
           }
         }
       },
@@ -764,6 +771,19 @@ require('lazy').setup({
         --
         -- You can use 'stop_after_first' to run the first available formatter from the list
         -- javascript = { "prettierd", "prettier", stop_after_first = true },
+        
+        -- Vue.js and web development formatters
+        vue = { "prettier" },
+        javascript = { "prettier" },
+        typescript = { "prettier" },
+        javascriptreact = { "prettier" },
+        typescriptreact = { "prettier" },
+        html = { "prettier" },
+        css = { "prettier" },
+        scss = { "prettier" },
+        less = { "prettier" },
+        json = { "prettier" },
+        jsonc = { "prettier" },
       },
     },
   },
@@ -963,6 +983,14 @@ require('lazy').setup({
         'query',
         'vim',
         'vimdoc',
+        'vue',
+        'typescript',
+        'javascript',
+        'tsx',
+        'css',
+        'scss',
+        'json',
+        'jsonc',
       },
       -- Autoinstall languages that are not installed
       auto_install = true,
@@ -1005,7 +1033,7 @@ require('lazy').setup({
   --    This is the easiest way to modularize your config.
   --
   --  Uncomment the following line and add your plugins to `lua/custom/plugins/*.lua` to get going.
-  -- { import = 'custom.plugins' },
+  { import = 'custom.plugins' },
   --
   -- For additional information with loading, sourcing and examples see `:help lazy.nvim-🔌-plugin-spec`
   -- Or use telescope!
