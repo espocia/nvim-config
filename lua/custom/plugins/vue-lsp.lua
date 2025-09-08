@@ -146,6 +146,42 @@ return {
               omnisharp.telescope_lsp_type_definition,
               { desc = "Go to type definition", buffer = ev.buf }
             )
+          else
+            -- Ensure standard LSP keymaps work for all other language servers
+            vim.keymap.set(
+              "n",
+              "gd",
+              vim.lsp.buf.definition,
+              { desc = "Go to definition", buffer = ev.buf }
+            )
+
+            vim.keymap.set(
+              "n",
+              "gD",
+              vim.lsp.buf.declaration,
+              { desc = "Go to declaration", buffer = ev.buf }
+            )
+
+            vim.keymap.set(
+              "n",
+              "gi",
+              vim.lsp.buf.implementation,
+              { desc = "Go to implementation", buffer = ev.buf }
+            )
+
+            vim.keymap.set(
+              "n",
+              "gr",
+              vim.lsp.buf.references,
+              { desc = "Go to references", buffer = ev.buf }
+            )
+
+            vim.keymap.set(
+              "n",
+              "<leader>D",
+              vim.lsp.buf.type_definition,
+              { desc = "Go to type definition", buffer = ev.buf }
+            )
           end
         end,
       })
