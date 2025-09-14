@@ -32,7 +32,8 @@ return {
       handlers = {},
       ensure_installed = {
         'delve',
-        'cppdbg'
+        'cppdbg',
+        'javadbg'
       },
     }
 
@@ -79,6 +80,44 @@ return {
         cwd = '${workspaceFolder}',
         program = function()
           return vim.fn.input('Path to executable: ', vim.fn.getcwd() .. '/', 'file')
+        end,
+      },
+    }
+
+    -- Java debug adapter configuration
+    dap.adapters.java = function(callback)
+      callback({
+        type = 'server',
+        host = '127.0.0.1',
+        port = 5005,
+      })
+    end
+
+    dap.configurations.java = {
+      {
+        type = 'java',
+        request = 'attach',
+        name = 'Debug (Attach) - Remote',
+        hostName = '127.0.0.1',
+        port = 5005,
+      },
+      {
+        type = 'java',
+        request = 'launch',
+        name = 'Debug (Launch) - Current File',
+        mainClass = function()
+          local root_files = vim.fs.find({'build.gradle', 'build.gradle.kts', 'pom.xml'}, { upward = true })
+          if not root_files[1] then
+            return vim.fn.input('Main class name: ', vim.fn.expand('%:t:r'))
+          end
+          return vim.fn.input('Main class name: ')
+        end,
+        projectName = function()
+          local root_files = vim.fs.find({'build.gradle', 'build.gradle.kts', 'pom.xml'}, { upward = true })
+          if not root_files[1] then
+            return vim.fn.fnamemodify(vim.fn.getcwd(), ':t')
+          end
+          return vim.fn.input('Project name: ', vim.fn.fnamemodify(vim.fn.getcwd(), ':t'))
         end,
       },
     }

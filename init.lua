@@ -480,7 +480,8 @@ require('lazy').setup({
           ensure_installed = {
             "clangd",
             "clang-format",
-            "codelldb"
+            "codelldb",
+            "jdtls" -- Java Language Server
           }
         }
       },
@@ -488,7 +489,23 @@ require('lazy').setup({
       'WhoIsSethDaniel/mason-tool-installer.nvim',
 
       -- Useful status updates for LSP.
-      { 'j-hui/fidget.nvim', opts = {} },
+      {
+        'j-hui/fidget.nvim',
+        opts = {
+          notification = {
+            window = {
+              winblend = 0, -- Transparency
+            },
+          },
+          progress = {
+            suppress_on_insert = true, -- Don't show progress in insert mode
+            ignore_done_already = true, -- Ignore if already done
+            ignore_empty_message = true, -- Ignore empty messages
+            -- You can also disable specific LSP servers:
+            ignore = { "jdtls" }, -- This will ignore jdtls notifications
+          },
+        }
+      },
 
       -- Allows extra capabilities provided by nvim-cmp
       'hrsh7th/cmp-nvim-lsp',
