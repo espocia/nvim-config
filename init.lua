@@ -213,6 +213,14 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   end,
 })
 
+-- Ensure Terraform files are properly detected
+vim.api.nvim_create_autocmd({ 'BufRead', 'BufNewFile' }, {
+  pattern = { '*.tf', '*.tfvars' },
+  callback = function()
+    vim.bo.filetype = 'terraform'
+  end,
+})
+
 -- [[ Install `lazy.nvim` plugin manager ]]
 --    See `:help lazy.nvim.txt` or https://github.com/folke/lazy.nvim for more info
 local lazypath = vim.fn.stdpath 'data' .. '/lazy/lazy.nvim'
@@ -481,7 +489,8 @@ require('lazy').setup({
             "clangd",
             "clang-format",
             "codelldb",
-            "jdtls" -- Java Language Server
+            "jdtls", -- Java Language Server
+            "terraform-ls" -- Terraform Language Server
           }
         }
       },
@@ -671,6 +680,8 @@ require('lazy').setup({
         -- But for many setups, the LSP (`ts_ls`) will work just fine
         -- ts_ls = {},
         --
+
+        terraformls = {},
 
         lua_ls = {
           -- cmd = { ... },
