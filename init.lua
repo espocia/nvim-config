@@ -173,8 +173,9 @@ vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
 vim.keymap.set('i', 'jk', '<Esc>', { desc = 'Better Esc to normal mode.' })
 vim.keymap.set('n', '<leader>e', ':Explore<Cr>', { desc = 'Open netrw.' })
 vim.keymap.set('n', '<leader>dd', ':lua vim.diagnostic.open_float()<Cr>', { desc = 'Error diagnostic float mode.' })
+vim.keymap.set('n', '<leader>dd', ':lua vim.diagnostic.open_float()<Cr>', { desc = 'Error diagnostic float mode.' })
 -- Diagnostic keymaps
-vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic [Q]uickfix list' })
+vim.keymap.set('n', '<leader>nnp', ':NoNeckPain<Cr>', { desc = 'Toggle No Neck Pain' })
 
 -- Exit terminal mode in the builtin terminal with a shortcut that is a bit easier
 -- for people to discover. Otherwise, you normally need to press <C-\><C-n>, which
@@ -489,7 +490,7 @@ require('lazy').setup({
             "clangd",
             "clang-format",
             "codelldb",
-            "jdtls", -- Java Language Server
+            "jdtls",       -- Java Language Server
             "terraform-ls" -- Terraform Language Server
           }
         }
@@ -507,11 +508,11 @@ require('lazy').setup({
             },
           },
           progress = {
-            suppress_on_insert = true, -- Don't show progress in insert mode
-            ignore_done_already = true, -- Ignore if already done
+            suppress_on_insert = true,   -- Don't show progress in insert mode
+            ignore_done_already = true,  -- Ignore if already done
             ignore_empty_message = true, -- Ignore empty messages
             -- You can also disable specific LSP servers:
-            ignore = { "jdtls" }, -- This will ignore jdtls notifications
+            ignore = { "jdtls" },        -- This will ignore jdtls notifications
           },
         }
       },
@@ -1033,7 +1034,7 @@ require('lazy').setup({
   --    This is the easiest way to modularize your config.
   --
   --  Uncomment the following line and add your plugins to `lua/custom/plugins/*.lua` to get going.
-  -- { import = 'custom.plugins' },
+  { import = 'custom.plugins' },
   --
   -- For additional information with loading, sourcing and examples see `:help lazy.nvim-🔌-plugin-spec`
   -- Or use telescope!
