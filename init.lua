@@ -256,6 +256,8 @@ require('lazy').setup({
   -- NOTE: Plugins can be added with a link (or for a github repo: 'owner/repo' link).
   'tpope/vim-sleuth', -- Detect tabstop and shiftwidth automatically
 
+  { "shortcuts/no-neck-pain.nvim", version = "*" },
+
   -- NOTE: Plugins can also be added by using a table,
   -- with the first argument being the link and the following
   -- keys can be used to configure plugin behavior/loading/etc.
@@ -491,7 +493,7 @@ require('lazy').setup({
             "clangd",
             "clang-format",
             "codelldb",
-            "jdtls", -- Java Language Server
+            "jdtls",       -- Java Language Server
             "terraform-ls" -- Terraform Language Server
           }
         }
@@ -509,11 +511,11 @@ require('lazy').setup({
             },
           },
           progress = {
-            suppress_on_insert = true, -- Don't show progress in insert mode
-            ignore_done_already = true, -- Ignore if already done
+            suppress_on_insert = true,   -- Don't show progress in insert mode
+            ignore_done_already = true,  -- Ignore if already done
             ignore_empty_message = true, -- Ignore empty messages
             -- You can also disable specific LSP servers:
-            ignore = { "jdtls" }, -- This will ignore jdtls notifications
+            ignore = { "jdtls" },        -- This will ignore jdtls notifications
           },
         }
       },
@@ -933,7 +935,7 @@ require('lazy').setup({
   },
 
   -- Highlight todo, notes, etc in comments
-  { 'folke/todo-comments.nvim', event = 'VimEnter', dependencies = { 'nvim-lua/plenary.nvim' }, opts = { signs = false } },
+  { 'folke/todo-comments.nvim',    event = 'VimEnter', dependencies = { 'nvim-lua/plenary.nvim' }, opts = { signs = false } },
 
   { -- Collection of various small independent plugins/modules
     'echasnovski/mini.nvim',
@@ -1013,7 +1015,7 @@ require('lazy').setup({
     --    - Treesitter + textobjects: https://github.com/nvim-treesitter/nvim-treesitter-textobjects
   },
 
-  { 'habamax/vim-godot',        event = 'VimEnter' },
+  { 'habamax/vim-godot', event = 'VimEnter' },
 
   -- The following comments only work if you have downloaded the kickstart repo, not just copy pasted the
   -- init.lua. If you want these files, they are in the repository, so you can just download them and
